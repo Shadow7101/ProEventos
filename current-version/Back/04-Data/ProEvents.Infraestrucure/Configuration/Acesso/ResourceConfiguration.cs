@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ProEvents.Domain.Model.Entity.Acesso;
+using ProEvents.Domain.Model.Seed;
 using ProEvents.Infraestrucure.Configuration.Generic;
 
 namespace ProEvents.Infraestrucure.Configuration.Acesso;
@@ -30,5 +31,7 @@ public sealed class ResourceConfiguration : IEntityTypeConfiguration<Resource>
         builder.Property(x => x.IsMenu).IsRequired();
 
         builder.Property(x => x.IsFeatureEnabled).IsRequired();
+
+        builder.HasData(Resources.GetAllResources());
     }
 }

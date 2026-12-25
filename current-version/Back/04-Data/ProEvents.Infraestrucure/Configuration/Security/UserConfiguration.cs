@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ProEvents.Domain.Model.Entity.Security;
+using ProEvents.Domain.Model.Seed;
 using ProEvents.Infraestrucure.Configuration.Generic;
 
 
@@ -37,5 +38,17 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(x => x.Email).IsUnique().HasFilter("[IsDeleted] = 0");
 
         builder.HasOne(x => x.Tenant).WithMany().HasForeignKey(x => x.TenantId).OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasData(
+            new User
+            {
+                Id = Admin.AdminUserId,
+                TenantId = Admin.TenantId,
+                FirstName = "Administrador",
+                LastName = "do Sistema",
+                Email = "admin@br.zurich.com",
+                Position = "Administrador do Sistema",
+                PasswordHash = "P",
+            });
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ProEvents.Domain.Model.Entity.Acesso;
+using ProEvents.Domain.Model.Seed;
 using ProEvents.Infraestrucure.Configuration.Generic;
 using ProEvents.Infraestrucure.Configuration.Security;
 
@@ -25,18 +26,6 @@ public sealed class PrivilegeConfiguration : IEntityTypeConfiguration<Privilege>
         builder.Property(x => x.ScopeId).IsRequired();
         builder.HasOne(x => x.Scope).WithMany().HasForeignKey(x => x.ScopeId).OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasData(SystemCatalog.UserRolePrivileges.Select(p => new
-        {
-            p.Id,
-            RoleId = ProtectedAccounts.UserRoleId,
-            ResourceId = SystemCatalog.Resources.Single(r => r.Url == p.Url).Id,
-            p.SecurityActionId,
-            p.ScopeId,
-            IsActive = true,
-            IsDeleted = false,
-            TenantId = (byte)ProtectedAccounts.DefaultTenantId,
-            CreatedAt = UserConfiguration.CreatedAt,
-            CreatedById = ProtectedAccounts.AdminUserId,
-        }));
+        builder.HasData(Privileges.AllPrivileges);
     }
 }
