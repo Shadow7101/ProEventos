@@ -11,4 +11,8 @@ public class Team : BaseEntity, IGuidEntity
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
 
+
+    public  Guid UnitId { get; set; }
+
+    public Unit? Unit { get; set; } = null;
 }

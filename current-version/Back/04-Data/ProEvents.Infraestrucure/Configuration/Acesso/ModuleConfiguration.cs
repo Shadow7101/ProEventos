@@ -6,7 +6,7 @@ using ProEvents.Infraestrucure.Configuration.Generic;
 namespace ProEvents.Infraestrucure.Configuration.Acesso;
 
 
-public class ModuleConfiguration : IEntityTypeConfiguration<Module>
+public sealed class ModuleConfiguration : IEntityTypeConfiguration<Module>
 {
     public void Configure(EntityTypeBuilder<Module> builder)
     {

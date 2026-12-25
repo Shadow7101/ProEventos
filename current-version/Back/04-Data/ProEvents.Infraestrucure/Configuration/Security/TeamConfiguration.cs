@@ -10,5 +10,7 @@ public sealed class TeamConfiguration : IEntityTypeConfiguration<Team>
     public void Configure(EntityTypeBuilder<Team> builder)
     {
         EntityGuidConfiguration.ConfigureCatalog(builder, "Teams");
+
+        builder.HasIndex(x => new { x.UnitId, x.Name }).IsUnique().HasFilter("[IsDeleted] = 0");
     }
 }

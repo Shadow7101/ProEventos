@@ -9,4 +9,20 @@ namespace ProEvents.Domain.Model.Entity.Acesso;
 public class Privilege : BaseEntity, IInt32Entity
 {
     public int Id { get; set; }
+
+
+    public int RoleId { get; set; }
+    public Role? Role { get; set; } = null;
+
+
+    public int ResourceId { get; set; }
+    public Resource? Resource { get; set; } = null;
+
+
+    public int SecurityActionId { get; set; }
+    public SecurityAction? SecurityAction { get; set; }
+
+
+    public int ScopeId { get; set; }
+    public Scope? Scope { get; set; } = null;
 }
