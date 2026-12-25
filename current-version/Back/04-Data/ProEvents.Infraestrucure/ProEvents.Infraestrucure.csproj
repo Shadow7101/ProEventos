@@ -22,9 +22,4 @@
     <ProjectReference Include="..\..\03-Domain\ProEvents.Domain\ProEvents.Domain.csproj" />
   </ItemGroup>
 
-
-  <ItemGroup>
-    <Folder Include="Configuration\Security\" />
-  </ItemGroup>
-
 </Project>
