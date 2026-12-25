@@ -1,0 +1,11 @@
+@ProEvents.API_HostAddress = http://localhost:5179
+
+GET {{ProEvents.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ProEvents.API_HostAddress}}/eventos/
+Accept: application/json
+
+###

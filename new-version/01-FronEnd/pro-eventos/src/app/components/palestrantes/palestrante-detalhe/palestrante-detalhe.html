@@ -1,0 +1,5 @@
+<form [formGroup]="form">
+  <label class="form-label" for="miniCurriculo">Minicurrículo</label>
+  <textarea id="miniCurriculo" formControlName="miniCurriculo" class="form-control" rows="4"></textarea>
+  <small class="form-text" [class]="situacao().cor">{{ situacao().texto }}</small>
+</form>

@@ -1,0 +1,141 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h3 class="border-bottom">Detalhe Perfil</h3>
+  <div class="row">
+    <div class="col-sm mb-3">
+      <label class="form-label" for="titulo">Título</label>
+      <select
+        id="titulo"
+        class="form-select"
+        formControlName="titulo"
+        [class.is-invalid]="f.titulo.touched && f.titulo.invalid"
+      >
+        <option value="NaoInformado">Não Quero</option>
+        <option value="Tecnologo">Tecnólogo(a)</option>
+        <option value="Bacharel">Bacharel</option>
+        <option value="Especialista">Especialista</option>
+        <option value="PosGraduado">Pós Graduado(a)</option>
+        <option value="Mestrado">Mestre</option>
+        <option value="Doutorado">Doutor(a)</option>
+        <option value="PosDoutorado">Pós Doc</option>
+      </select>
+      <div class="invalid-feedback">Título é obrigatório</div>
+    </div>
+    <div class="col-sm-5 mb-3">
+      <label class="form-label" for="primeiroNome">Primeiro Nome</label>
+      <input
+        type="text"
+        id="primeiroNome"
+        class="form-control"
+        formControlName="primeiroNome"
+        [class.is-invalid]="f.primeiroNome.touched && f.primeiroNome.invalid"
+      />
+      <div class="invalid-feedback">Primeiro nome é obrigatório</div>
+    </div>
+    <div class="col-sm-5 mb-3">
+      <label class="form-label" for="ultimoNome">Último nome</label>
+      <input
+        type="text"
+        id="ultimoNome"
+        class="form-control"
+        formControlName="ultimoNome"
+        [class.is-invalid]="f.ultimoNome.touched && f.ultimoNome.invalid"
+      />
+      <div class="invalid-feedback">Último nome é obrigatório</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-5 mb-3">
+      <label class="form-label" for="email">E-mail</label>
+      <input
+        type="text"
+        id="email"
+        class="form-control"
+        formControlName="email"
+        [class.is-invalid]="f.email.touched && f.email.invalid"
+      />
+      <div class="invalid-feedback">
+        @if (f.email.hasError('required')) {
+          e-mail é obrigatório
+        } @else {
+          e-mail precisa ser um endereço válido.
+        }
+      </div>
+    </div>
+    <div class="col-sm-4 mb-3">
+      <label class="form-label" for="phoneNumber">Telefone</label>
+      <input
+        type="text"
+        id="phoneNumber"
+        class="form-control"
+        formControlName="phoneNumber"
+        [class.is-invalid]="f.phoneNumber.touched && f.phoneNumber.invalid"
+      />
+      <div class="invalid-feedback">Telefone é obrigatório</div>
+    </div>
+    <div class="col-sm mb-3">
+      <label class="form-label" for="funcao">Função</label>
+      <select
+        id="funcao"
+        class="form-select"
+        formControlName="funcao"
+        [class.is-invalid]="f.funcao.touched && f.funcao.invalid"
+      >
+        <option value="NaoInformado">Não Informado</option>
+        <option value="Participante">Participante</option>
+        <option value="Palestrante">Palestrante</option>
+      </select>
+      <div class="invalid-feedback">Função é obrigatória</div>
+    </div>
+    <div class="col-12 mb-3">
+      <label class="form-label" for="descricao">Descrição</label>
+      <input
+        type="text"
+        id="descricao"
+        class="form-control"
+        formControlName="descricao"
+        [class.is-invalid]="f.descricao.touched && f.descricao.invalid"
+      />
+      <div class="invalid-feedback">Descrição é obrigatória</div>
+    </div>
+  </div>
+
+  <h3 class="pt-3 border-bottom">Mudar Senha</h3>
+  <p>Caso mude de senha, preencha os campos abaixo:</p>
+  <div class="row">
+    <div class="col-sm mb-3">
+      <label class="form-label" for="password">Senha</label>
+      <input
+        type="password"
+        id="password"
+        class="form-control"
+        formControlName="password"
+        autocomplete="new-password"
+        [class.is-invalid]="f.password.touched && f.password.invalid"
+      />
+      <div class="invalid-feedback">Senha precisa ter pelo menos 4 caracteres</div>
+    </div>
+    <div class="col-sm mb-3">
+      <label class="form-label" for="confirmePassword">Confirmar Senha</label>
+      <input
+        type="password"
+        id="confirmePassword"
+        class="form-control"
+        formControlName="confirmePassword"
+        autocomplete="new-password"
+        [class.is-invalid]="f.confirmePassword.touched && form.hasError('mustMatch')"
+      />
+      <div class="invalid-feedback">As senhas não conferem.</div>
+    </div>
+  </div>
+
+  <div class="card-footer d-flex align-items-center">
+    <button type="button" class="btn btn-outline-secondary me-auto border" (click)="resetForm()">
+      Cancelar Alteração
+    </button>
+    @if (ocupado()) {
+      <span class="spinner-border spinner-border-sm me-3" role="status" aria-label="Carregando"></span>
+    }
+    <button class="btn btn-success" type="submit" [disabled]="ocupado()">Salvar Alteração</button>
+  </div>
+</form>

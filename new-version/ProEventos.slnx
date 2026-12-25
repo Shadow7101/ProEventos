@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/01-FronEnd/">
+    <Project Path="01-FronEnd/ProEventos.API/ProEventos.API.csproj" Id="474d3cdb-45f7-497e-b2a6-6c5b52e70b08" />
+  </Folder>
+  <Folder Name="/02-Application/">
+    <Project Path="02-Application/ProEventos.Application/ProEventos.Application.csproj" Id="c85c74f8-a6cf-41db-a7b0-bb5f79b5290e" />
+  </Folder>
+  <Folder Name="/03-Domain/">
+    <Project Path="03-Domain/ProEventos.Domain/ProEventos.Domain.csproj" Id="a06047fe-b2a7-4336-a8b5-6f84d5547a75" />
+  </Folder>
+  <Folder Name="/04-Data/">
+    <Project Path="04-Data/ProEventos.Persistence/ProEventos.Persistence.csproj" Id="458ae96a-5deb-421f-9622-b4da3f1fbe34" />
+  </Folder>
+</Solution>

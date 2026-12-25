@@ -1,0 +1,133 @@
+<div class="row mt-4">
+  <div class="col-md-6 d-none d-md-block text-center">
+    <h1>Cadastro de Usuário</h1>
+    <img src="registerImage.png" class="img-fluid my-4" alt="" width="400" />
+  </div>
+
+  <div class="col-md-6">
+    <form [formGroup]="form" class="p-1" (ngSubmit)="register()">
+      <div class="pb-2 d-block d-md-none">
+        <h3 class="border-bottom">Cadastro de Usuário</h3>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <div class="row">
+        <div class="col-sm-6 mb-3">
+          <label class="form-label" for="primeiroNome">Primeiro Nome</label>
+          <input
+            type="text"
+            id="primeiroNome"
+            class="form-control"
+            formControlName="primeiroNome"
+            [class.is-invalid]="f.primeiroNome.touched && f.primeiroNome.invalid"
+            placeholder="Insira o Primeiro nome"
+          />
+          <div class="invalid-feedback">Primeiro Nome é obrigatório.</div>
+        </div>
+        <div class="col-sm-6 mb-3">
+          <label class="form-label" for="ultimoNome">Último nome</label>
+          <input
+            type="text"
+            id="ultimoNome"
+            class="form-control"
+            formControlName="ultimoNome"
+            [class.is-invalid]="f.ultimoNome.touched && f.ultimoNome.invalid"
+            placeholder="Insira o Último nome"
+          />
+          <div class="invalid-feedback">Último Nome é obrigatório.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="email">Email:</label>
+        <input
+          type="text"
+          id="email"
+          class="form-control"
+          formControlName="email"
+          [class.is-invalid]="f.email.touched && f.email.invalid"
+          placeholder="Insira o e-mail"
+        />
+        <div class="invalid-feedback">
+          @if (f.email.hasError('required')) {
+            e-mail é obrigatório.
+          } @else {
+            Deve ser um e-mail válido.
+          }
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="userName">Usuário:</label>
+        <input
+          type="text"
+          id="userName"
+          class="form-control"
+          formControlName="userName"
+          [class.is-invalid]="f.userName.touched && f.userName.invalid"
+          placeholder="Insira o nome de Usuário"
+        />
+        <div class="invalid-feedback">Usuário é obrigatório.</div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-6 mb-3">
+          <label class="form-label" for="password">Senha:</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            formControlName="password"
+            autocomplete="new-password"
+            [class.is-invalid]="f.password.touched && f.password.invalid"
+            placeholder="Digite uma Senha"
+          />
+          <div class="invalid-feedback">
+            @if (f.password.hasError('required')) {
+              Senha é obrigatório.
+            } @else {
+              Deve conter no mínimo 4 caracteres.
+            }
+          </div>
+        </div>
+        <div class="col-sm-6 mb-3">
+          <label class="form-label" for="confirmePassword">Confirmar Senha:</label>
+          <input
+            type="password"
+            id="confirmePassword"
+            class="form-control"
+            formControlName="confirmePassword"
+            autocomplete="new-password"
+            [class.is-invalid]="
+              f.confirmePassword.touched &&
+              (f.confirmePassword.invalid || form.hasError('mustMatch'))
+            "
+            placeholder="Confirme a Senha"
+          />
+          <div class="invalid-feedback">
+            @if (f.confirmePassword.hasError('required')) {
+              Confirmar Senha é obrigatório.
+            } @else {
+              As senhas não conferem.
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" id="termos" />
+        <label class="form-check-label" for="termos">
+          Eu concordo com os <a href="#" (click)="$event.preventDefault()">Termos de Uso</a>.
+        </label>
+      </div>
+
+      <button [disabled]="form.invalid" class="btn btn-lg btn-success w-100 mb-3" type="submit">
+        Registrar
+      </button>
+      <a class="btn btn-link w-100" routerLink="/user/login">Já sou Cadastrado</a>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Fornece UserManager/SignInManager; substitui o pacote antigo Microsoft.AspNetCore.Identity 2.x -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.26.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.26.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\03-Domain\ProEventos.Domain\ProEventos.Domain.csproj" />
+    <ProjectReference Include="..\..\04-Data\ProEventos.Persistence\ProEventos.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

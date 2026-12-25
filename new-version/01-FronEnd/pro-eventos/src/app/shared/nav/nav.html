@@ -1,0 +1,56 @@
+@if (showMenu()) {
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" routerLink="/home" aria-label="Início">
+        <i class="fa fa-users mb-2"></i>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        (click)="isCollapsed.set(!isCollapsed())"
+        aria-controls="navbarNav"
+        [attr.aria-expanded]="!isCollapsed()"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav" [ngbCollapse]="isCollapsed()">
+        <ul class="navbar-nav me-auto">
+          @if (accountService.currentUser()) {
+            <li class="nav-item" routerLinkActive="active">
+              <a class="nav-link" routerLink="/dashboard">Dashboard</a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+              <a class="nav-link" routerLink="/eventos/lista">Eventos</a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+              <a class="nav-link" routerLink="/palestrantes">Palestrantes</a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+              <a class="nav-link" routerLink="/contatos">Contatos</a>
+            </li>
+          }
+        </ul>
+        @if (accountService.currentUser(); as user) {
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown" ngbDropdown display="dynamic">
+              <button type="button" class="nav-link btn btn-link" ngbDropdownToggle>
+                {{ user.userName | titlecase }}
+              </button>
+              <div class="dropdown-menu dropdown-menu-end" ngbDropdownMenu>
+                <a ngbDropdownItem routerLink="/user/perfil">Perfil</a>
+                <div role="separator" class="dropdown-divider"></div>
+                <button type="button" ngbDropdownItem (click)="logout()">Sair</button>
+              </div>
+            </li>
+          </ul>
+        } @else {
+          <div class="navbar-nav d-none d-md-flex gap-2">
+            <a class="btn btn-light border" routerLink="/user/login">Entrar</a>
+            <a class="btn btn-warning" routerLink="/user/registration">Me Cadastrar</a>
+          </div>
+        }
+      </div>
+    </div>
+  </nav>
+}

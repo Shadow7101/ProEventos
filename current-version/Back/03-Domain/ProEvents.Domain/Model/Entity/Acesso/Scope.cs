@@ -1,0 +1,10 @@
+﻿namespace ProEvents.Domain.Model.Entity.Acesso;
+
+
+/// <summary>Abrangência da permissão: None, Own, Team, Unit, Tenant.</summary>
+public class Scope
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; } = null;
+}

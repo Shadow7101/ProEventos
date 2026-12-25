@@ -1,0 +1,66 @@
+<p>Clique em Rede Social para adicionar e preencher novas Redes Sociais</p>
+
+<div [formGroup]="form" class="p-1">
+  <div formArrayName="redesSociais">
+    @for (rede of redes.controls; track rede; let i = $index) {
+      <fieldset [formGroupName]="i" class="mb-3">
+        <legend class="d-flex justify-content-between">
+          {{ titulo(rede.controls.nome.value) }}
+          <button type="button" class="btn btn-sm btn-warning mb-1" (click)="remover(confirmacao, i)">
+            Remover
+          </button>
+        </legend>
+        <div class="row">
+          <div class="col-md-4 mb-2">
+            <label class="form-label" [for]="'nome' + i">Nome</label>
+            <select
+              [id]="'nome' + i"
+              class="form-select"
+              formControlName="nome"
+              [class.is-invalid]="rede.controls.nome.touched && rede.controls.nome.invalid"
+            >
+              <option value="">Selecione</option>
+              @for (nome of nomes; track nome.valor) {
+                <option [value]="nome.valor">{{ nome.titulo }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-8 mb-2">
+            <label class="form-label" [for]="'url' + i">Link</label>
+            <input
+              type="text"
+              [id]="'url' + i"
+              class="form-control"
+              formControlName="url"
+              placeholder="URL"
+              [class.is-invalid]="rede.controls.url.touched && rede.controls.url.invalid"
+            />
+          </div>
+        </div>
+      </fieldset>
+    }
+  </div>
+  <button type="button" class="btn btn-outline-primary" (click)="adicionar()">
+    <i class="fa fa-plus-circle me-1"></i><b>Rede Social</b>
+  </button>
+</div>
+
+<div class="card-footer d-flex align-items-center">
+  <button type="button" class="btn btn-outline-secondary me-auto border" (click)="carregar()">
+    Cancelar Alteração
+  </button>
+  @if (ocupado()) {
+    <span class="spinner-border spinner-border-sm me-3" role="status" aria-label="Carregando"></span>
+  }
+  <button type="button" class="btn btn-success" [disabled]="form.invalid || ocupado()" (click)="salvar()">
+    Salvar Redes Sociais
+  </button>
+</div>
+
+<ng-template #confirmacao let-modal>
+  <div class="modal-body text-center">
+    <p>Tem certeza que quer excluir esta rede social?</p>
+    <button type="button" class="btn btn-outline-secondary me-2" (click)="modal.close()">Sim</button>
+    <button type="button" class="btn btn-primary" (click)="modal.dismiss()">Não</button>
+  </div>
+</ng-template>

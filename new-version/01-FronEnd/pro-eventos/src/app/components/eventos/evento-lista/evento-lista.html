@@ -1,0 +1,102 @@
+<div class="card rounded shadow-sm p-3">
+  <div class="d-flex">
+    <div class="flex-fill pe-3">
+      <div class="input-group mb-2">
+        <label class="input-group-text" for="filtro">Filtro:</label>
+        <input
+          type="text"
+          id="filtro"
+          class="form-control"
+          placeholder="Filtrar por Tema e Local"
+          (input)="filtrarEventos($event)"
+        />
+      </div>
+    </div>
+    <div>
+      <a class="d-flex btn btn-outline-primary" routerLink="/eventos/detalhe">
+        <i class="fa fa-plus-circle my-1"></i>
+        <b class="ms-1 d-none d-sm-block">Novo</b>
+      </a>
+    </div>
+  </div>
+
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th class="d-none d-md-table-cell">
+          <button
+            type="button"
+            class="btn btn-outline-light btn-sm"
+            (click)="exibirImagem.set(!exibirImagem())"
+          >
+            <i [class]="exibirImagem() ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+            {{ exibirImagem() ? 'ocultar' : 'exibir' }}
+          </button>
+        </th>
+        <th>#</th>
+        <th>Tema</th>
+        <th class="d-none d-md-table-cell">Local</th>
+        <th>Data</th>
+        <th class="d-none d-md-table-cell">Qtd Pessoas</th>
+        <th class="d-none d-md-table-cell">Lote</th>
+        <th>Opções</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (evento of eventos(); track evento.id) {
+        <tr (click)="detalheEvento(evento.id)" role="button">
+          <td class="d-none d-md-table-cell">
+            @if (exibirImagem()) {
+              <img [src]="mostraImagem(evento.imagemURL)" width="150" class="m-1" alt="" />
+            }
+          </td>
+          <td>{{ evento.id }}</td>
+          <td>{{ evento.tema }}</td>
+          <td class="d-none d-md-table-cell">{{ evento.local }}</td>
+          <td>{{ evento.dataEvento | dateTimeFormat }}</td>
+          <td class="d-none d-md-table-cell">{{ evento.qtdPessoas }}</td>
+          <td class="d-none d-md-table-cell">{{ evento.lotes?.[0]?.nome | uppercase }}</td>
+          <td>
+            <button
+              type="button"
+              class="btn btn-danger btn-lg"
+              ngbTooltip="Excluir"
+              aria-label="Excluir"
+              (click)="openModal($event, confirmacao, evento.id)"
+            >
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="text-center">
+            @if (carregando()) {
+              <span class="spinner-border" role="status" aria-label="Carregando"></span>
+            } @else {
+              <h4>Nenhum evento encontrado!</h4>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <ngb-pagination
+    class="d-flex justify-content-center"
+    [boundaryLinks]="true"
+    [collectionSize]="totalItens()"
+    [pageSize]="itensPorPagina"
+    [page]="pagina()"
+    [maxSize]="10"
+    (pageChange)="mudarPagina($event)"
+  />
+</div>
+
+<ng-template #confirmacao let-modal>
+  <div class="modal-body text-center">
+    <p>Tem certeza que quer excluir o Evento de Código {{ eventoId }}?</p>
+    <button type="button" class="btn btn-outline-secondary me-2" (click)="modal.close()">Sim</button>
+    <button type="button" class="btn btn-primary" (click)="modal.dismiss()">Não</button>
+  </div>
+</ng-template>

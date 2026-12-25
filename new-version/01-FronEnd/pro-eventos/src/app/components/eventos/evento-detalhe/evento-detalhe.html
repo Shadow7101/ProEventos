@@ -1,0 +1,266 @@
+<div class="row">
+  <div [class]="modoEditar ? 'col-md-8' : 'col-12'">
+    <div class="card rounded shadow-sm mb-3">
+      <form [formGroup]="form" (ngSubmit)="salvarEvento()" id="formEvento">
+        <div class="p-3">
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label class="form-label" for="tema">Tema</label>
+              <input
+                type="text"
+                id="tema"
+                class="form-control"
+                formControlName="tema"
+                [class.is-invalid]="f.tema.touched && f.tema.invalid"
+              />
+              <div class="invalid-feedback">
+                @if (f.tema.hasError('required')) {
+                  Tema é obrigatório.
+                } @else if (f.tema.hasError('minlength')) {
+                  Tema deve ter no mínimo 4 caracteres.
+                } @else {
+                  Tema deve ter no máximo 50 caracteres.
+                }
+              </div>
+            </div>
+            <div class="col-md-8 mb-3">
+              <label class="form-label" for="local">Local</label>
+              <input
+                type="text"
+                id="local"
+                class="form-control"
+                formControlName="local"
+                [class.is-invalid]="f.local.touched && f.local.invalid"
+              />
+              <div class="invalid-feedback">Local é obrigatório.</div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label" for="dataEvento">Data e Hora</label>
+              <input
+                type="datetime-local"
+                id="dataEvento"
+                class="form-control"
+                formControlName="dataEvento"
+                [class.is-invalid]="f.dataEvento.touched && f.dataEvento.invalid"
+              />
+              <div class="invalid-feedback">Data e Hora é obrigatório.</div>
+            </div>
+            <div class="col-md-2 mb-3">
+              <label class="form-label" for="qtdPessoas">Qtd Pessoas</label>
+              <input
+                type="number"
+                id="qtdPessoas"
+                class="form-control"
+                formControlName="qtdPessoas"
+                [class.is-invalid]="f.qtdPessoas.touched && f.qtdPessoas.invalid"
+              />
+              <div class="invalid-feedback">
+                @if (f.qtdPessoas.hasError('required')) {
+                  Qtd Pessoas é obrigatório.
+                } @else {
+                  Qtd Pessoas deve ser entre 1 e 120000.
+                }
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label" for="telefone">Telefone</label>
+              <input
+                type="tel"
+                id="telefone"
+                class="form-control"
+                formControlName="telefone"
+                [class.is-invalid]="f.telefone.touched && f.telefone.invalid"
+              />
+              <div class="invalid-feedback">Telefone é obrigatório.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="email">e-mail</label>
+              <input
+                type="text"
+                id="email"
+                class="form-control"
+                formControlName="email"
+                [class.is-invalid]="f.email.touched && f.email.invalid"
+              />
+              <div class="invalid-feedback">
+                @if (f.email.hasError('required')) {
+                  e-mail é obrigatório.
+                } @else {
+                  Deve ser um endereço de e-mail válido.
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer d-flex align-items-center">
+          <button type="button" class="btn btn-outline-secondary me-auto border" (click)="resetForm()">
+            Cancelar Alteração
+          </button>
+          @if (salvando() || carregando()) {
+            <span class="spinner-border spinner-border-sm me-3" role="status" aria-label="Carregando"></span>
+          }
+          <button class="btn btn-success" type="submit" [disabled]="form.invalid || salvando() || carregando()">
+            Salvar Evento
+          </button>
+        </div>
+      </form>
+    </div>
+
+    @if (modoEditar) {
+      <div class="card rounded shadow-sm mb-3">
+        <div class="p-3">
+          <div class="d-flex border-bottom">
+            <h2 class="me-auto">Lotes do Evento</h2>
+            <h2><i class="fas fa-money-bill-wave"></i></h2>
+          </div>
+          <p>Clique em Lote para adicionar e preencher novos Lotes</p>
+          <div [formGroup]="formLotes">
+            <div formArrayName="lotes">
+              @for (lote of lotes.controls; track lote; let i = $index) {
+                <fieldset [formGroupName]="i" class="mb-3">
+                  <legend class="d-flex justify-content-between">
+                    {{ lote.controls.nome.value || 'Nome do lote' }}
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-warning mb-1"
+                      ngbTooltip="Excluir Lote"
+                      placement="start"
+                      (click)="removerLote(confirmacao, i)"
+                    >
+                      <i class="fa fa-window-close"></i>
+                      <b class="ms-1 d-none d-sm-inline">Excluir</b>
+                    </button>
+                  </legend>
+                  <div class="row">
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label" [for]="'nome' + i">Nome</label>
+                      <input
+                        type="text"
+                        [id]="'nome' + i"
+                        class="form-control"
+                        formControlName="nome"
+                        placeholder="Lote"
+                        [class.is-invalid]="lote.controls.nome.touched && lote.controls.nome.invalid"
+                      />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label" [for]="'quantidade' + i">Quantidade</label>
+                      <input
+                        type="number"
+                        [id]="'quantidade' + i"
+                        class="form-control"
+                        formControlName="quantidade"
+                        placeholder="000"
+                        [class.is-invalid]="lote.controls.quantidade.touched && lote.controls.quantidade.invalid"
+                      />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label" [for]="'preco' + i">Preço</label>
+                      <div class="input-group">
+                        <span class="input-group-text">R$</span>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          [id]="'preco' + i"
+                          class="form-control"
+                          formControlName="preco"
+                          placeholder="0,00"
+                          [class.is-invalid]="lote.controls.preco.touched && lote.controls.preco.invalid"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label" [for]="'dataInicio' + i">Data Início</label>
+                      <input type="date" [id]="'dataInicio' + i" class="form-control" formControlName="dataInicio" />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label" [for]="'dataFim' + i">Data Fim</label>
+                      <input type="date" [id]="'dataFim' + i" class="form-control" formControlName="dataFim" />
+                    </div>
+                  </div>
+                </fieldset>
+              }
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-primary" (click)="adicionarLote()">
+            <i class="fa fa-plus-circle me-1"></i><b>Lote</b>
+          </button>
+        </div>
+        <div class="card-footer d-flex align-items-center">
+          <button type="button" class="btn btn-outline-secondary me-auto border" (click)="carregarLotes()">
+            Cancelar Alteração
+          </button>
+          @if (salvandoLotes()) {
+            <span class="spinner-border spinner-border-sm me-3" role="status" aria-label="Carregando"></span>
+          }
+          <button
+            type="button"
+            class="btn btn-success"
+            [disabled]="formLotes.invalid || salvandoLotes()"
+            (click)="salvarLotes()"
+          >
+            Salvar Lotes
+          </button>
+        </div>
+      </div>
+
+      <div class="card rounded shadow-sm mb-3">
+        <div class="p-3">
+          <div class="d-flex border-bottom">
+            <h2 class="me-auto">Redes Sociais do Evento</h2>
+            <h2><i class="fas fa-share-square"></i></h2>
+          </div>
+          <app-redes-sociais [eventoId]="eventoId" />
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (modoEditar) {
+    <div class="col-md-4">
+      <div class="card shadow-sm card-evento-view">
+        <input type="file" accept="image/*" #file (change)="onFileChange($event)" hidden />
+        <button
+          type="button"
+          class="btn p-0 border-0"
+          ngbTooltip="Upload de Nova Imagem"
+          placement="bottom"
+          [disabled]="enviandoImagem() || carregando()"
+          (click)="file.click()"
+        >
+          <img [src]="imagemURL()" class="card-img-top" alt="Imagem do evento" />
+        </button>
+        <div class="card-body pt-3">
+          @if (enviandoImagem()) {
+            <div class="mb-2">
+              <span class="spinner-border spinner-border-sm" role="status"></span> Enviando...
+            </div>
+          }
+          <h4>{{ resumo().tema }}</h4>
+          <p class="card-text">
+            <b>Local:</b> {{ resumo().local }}<br />
+            <b>Data:</b> {{ resumo().dataEvento | date: formatoData }}
+          </p>
+          <hr />
+          <p class="card-text">
+            <b>Contatos</b><br />
+            <small class="text-muted">Telefone: {{ resumo().telefone }}</small><br />
+            <small class="text-muted">e-mail: {{ resumo().email }}</small>
+          </p>
+          <p class="card-text">
+            Capacidade: <small class="text-muted">{{ resumo().qtdPessoas }}</small>
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<ng-template #confirmacao let-modal>
+  <div class="modal-body text-center">
+    <p>Tem certeza que quer excluir este lote?</p>
+    <button type="button" class="btn btn-outline-secondary me-2" (click)="modal.close()">Sim</button>
+    <button type="button" class="btn btn-primary" (click)="modal.dismiss()">Não</button>
+  </div>
+</ng-template>

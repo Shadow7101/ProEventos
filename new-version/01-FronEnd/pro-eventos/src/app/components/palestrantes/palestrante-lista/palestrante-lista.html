@@ -1,0 +1,69 @@
+<div class="card rounded shadow-sm p-3">
+  <div class="input-group mb-2">
+    <label class="input-group-text" for="filtro">Filtro:</label>
+    <input
+      type="text"
+      id="filtro"
+      class="form-control"
+      placeholder="Filtrar por Nome e Minicurrículo"
+      (input)="filtrarPalestrantes($event)"
+    />
+  </div>
+
+  <div class="row mt-2">
+    @for (palestrante of palestrantes(); track palestrante.id) {
+      <div class="col-md-4 mb-4 d-flex align-items-stretch">
+        <div class="card w-100">
+          <div class="d-flex align-self-center pt-3">
+            <img
+              [src]="getImagemURL(palestrante.user.imagemURL)"
+              class="rounded-circle"
+              width="120"
+              height="120"
+              alt=""
+            />
+          </div>
+          <div class="card-body">
+            <div class="h4 text-center mb-3">&#64;{{ palestrante.user.userName }}</div>
+            <div class="pb-1">
+              <b>Nome:</b> {{ palestrante.user.primeiroNome }} {{ palestrante.user.ultimoNome }}
+            </div>
+            <div>{{ palestrante.miniCurriculo }}</div>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="row">
+                <div class="col-6 text-center border-end">
+                  <div class="h5">0</div>
+                  <div class="h6 text-muted">Meus Eventos Criados</div>
+                </div>
+                <div class="col-6 text-center">
+                  <div class="h5">0</div>
+                  <div class="h6 text-muted">Eventos como Palestrante</div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12 text-center py-3">
+        @if (carregando()) {
+          <span class="spinner-border" role="status" aria-label="Carregando"></span>
+        } @else {
+          <h4>Nenhum palestrante encontrado!</h4>
+        }
+      </div>
+    }
+  </div>
+
+  <ngb-pagination
+    class="d-flex justify-content-center"
+    [boundaryLinks]="true"
+    [collectionSize]="totalItens()"
+    [pageSize]="itensPorPagina"
+    [page]="pagina()"
+    [maxSize]="10"
+    (pageChange)="mudarPagina($event)"
+  />
+</div>

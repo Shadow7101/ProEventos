@@ -1,0 +1,85 @@
+<app-titulo
+  [titulo]="ehPalestrante() ? 'Perfil Palestrante' : 'Perfil'"
+  iconClass="fa fa-address-card"
+/>
+
+<div class="card rounded shadow-sm">
+  <div class="row p-3">
+    <div class="col-lg-3 pt-1">
+      <div class="card mb-3">
+        <div class="card-header">
+          <input type="file" accept="image/*" #file (change)="onFileChange($event)" hidden />
+        </div>
+        <div class="d-flex align-self-center pt-3">
+          <button
+            type="button"
+            class="btn p-0 border-0"
+            title="Alterar imagem"
+            [disabled]="enviandoImagem()"
+            (click)="file.click()"
+          >
+            <img [src]="imagemURL()" class="rounded-circle" alt="Foto do perfil" width="120" height="120" />
+          </button>
+        </div>
+        <div class="card-body">
+          @if (enviandoImagem()) {
+            <div class="text-center mb-2">
+              <span class="spinner-border spinner-border-sm" role="status"></span> Enviando...
+            </div>
+          }
+          <div class="h4 text-center mb-3">&#64;{{ usuario().userName }}</div>
+          <div class="pb-1"><b>Nome:</b> {{ usuario().primeiroNome }} {{ usuario().ultimoNome }}</div>
+          <div>{{ usuario().descricao }}</div>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <div class="row">
+              <div class="col-6 text-center border-end">
+                <div class="h5">0</div>
+                <div class="h6 text-muted">Meus Eventos Criados</div>
+              </div>
+              <div class="col-6 text-center">
+                <div class="h5">0</div>
+                <div class="h6 text-muted">
+                  Eventos como {{ ehPalestrante() ? 'Palestrante' : 'Participante' }}
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="card-footer"></div>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <ul ngbNav #nav="ngbNav" class="nav-tabs" [destroyOnHide]="false">
+        <li ngbNavItem="perfil">
+          <button ngbNavLink><i class="fa fa-address-card me-2"></i>Perfil</button>
+          <ng-template ngbNavContent>
+            <app-profile-detalhe
+              (changeFormValue)="usuario.set($event)"
+              (funcaoSalva)="funcaoSalva.set($event)"
+            />
+          </ng-template>
+        </li>
+        @if (ehPalestrante()) {
+          <li ngbNavItem="palestrante">
+            <button ngbNavLink><i class="fa fa-user me-2"></i>Palestrante</button>
+            <ng-template ngbNavContent>
+              <h3 class="border-bottom">Palestrante</h3>
+              <app-palestrante-detalhe />
+            </ng-template>
+          </li>
+          <li ngbNavItem="redes">
+            <button ngbNavLink><i class="fa fa-share-square me-2"></i>Rede Social</button>
+            <ng-template ngbNavContent>
+              <h3 class="border-bottom">Rede Social</h3>
+              <app-redes-sociais />
+            </ng-template>
+          </li>
+        }
+      </ul>
+      <div [ngbNavOutlet]="nav" class="border border-top-0 p-3"></div>
+    </div>
+  </div>
+</div>

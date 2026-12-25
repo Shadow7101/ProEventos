@@ -1,0 +1,13 @@
+.card-evento-view {
+  position: sticky;
+  top: 10px;
+}
+
+.card-evento-view img {
+  width: 100%;
+}
+
+legend {
+  text-transform: capitalize;
+  border-bottom: 1px solid #e2e2e2;
+}
