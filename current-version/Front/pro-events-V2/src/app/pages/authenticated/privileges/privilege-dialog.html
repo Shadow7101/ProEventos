@@ -1,0 +1,58 @@
+<h2 class="dialog-title">{{ data.id ? 'Permissão' : 'Nova permissão' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="dialog-content">
+    <div class="field">
+      <label for="f-roleId">Perfil</label>
+
+      <select id="f-roleId" class="control" required formControlName="roleId">
+        @for (role of roles(); track role.id) {
+          <option [ngValue]="role.id">{{ role.name }}</option>
+        }
+      </select>
+      <small class="field-error">Escolha o perfil.</small>
+    </div>
+    <div class="field">
+      <label for="f-resourceId">Recurso</label>
+
+      <select id="f-resourceId" class="control" required formControlName="resourceId">
+        @for (resource of resources(); track resource.id) {
+          <option [ngValue]="resource.id">{{ resource.moduleName }} – {{ resource.name }}</option>
+        }
+      </select>
+      <small class="field-error">Escolha o recurso.</small>
+    </div>
+    <div class="field">
+      <label for="f-securityActionId">Ação</label>
+
+      <select id="f-securityActionId" class="control" required formControlName="securityActionId">
+        @for (action of actions; track action.id) {
+          <option [ngValue]="action.id">{{ action.name }}</option>
+        }
+      </select>
+      <small class="field-error">Escolha a ação.</small>
+    </div>
+    <div class="field">
+      <label for="f-scopeId">Alcance</label>
+
+      <select id="f-scopeId" class="control" required formControlName="scopeId">
+        @for (scope of scopes; track scope.id) {
+          <option [ngValue]="scope.id">{{ scope.name }}</option>
+        }
+      </select>
+      <small class="field-error">Escolha o alcance.</small>
+    </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  </div>
+  <div class="dialog-actions">
+    <button class="btn" type="button" (click)="ref.close()">Cancelar</button>
+    @if (canSave()) {
+      <button class="btn btn-primary" type="submit" [disabled]="saving() || !ready()">
+        Salvar
+      </button>
+    }
+  </div>
+</form>

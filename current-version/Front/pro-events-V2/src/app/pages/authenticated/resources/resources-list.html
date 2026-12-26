@@ -1,0 +1,88 @@
+<header class="page-header">
+  <h1>Recursos</h1>
+  @if (canCreate()) {
+    <button class="btn btn-primary" type="button" (click)="open(null)">
+      <span class="icon" aria-hidden="true">add</span>
+      Novo recurso
+    </button>
+  }
+</header>
+
+<section class="panel">
+  <div class="field search">
+    <label for="f-search">Buscar por nome ou endereço</label>
+    <div class="input-box">
+      <input id="f-search" class="control" [formControl]="list.search" maxlength="100" /><span
+        class="icon"
+        aria-hidden="true"
+        >search</span
+      >
+    </div>
+  </div>
+  <div class="loading-slot">
+    @if (list.loading()) {
+      <div class="progress" role="progressbar" aria-label="Carregando"></div>
+    }
+  </div>
+
+  @if (list.error()) {
+    <p role="alert">{{ list.error() }}</p>
+    <button class="btn btn-outline" type="button" (click)="list.load()">Tentar novamente</button>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">Módulo</th>
+            <th scope="col">Endereço</th>
+            <th scope="col" aria-label="Ações"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of list.items(); track item.id) {
+            <tr>
+              <td>
+                <button type="button" class="record-link with-icon" (click)="open(item.id)">
+                  <span class="icon" aria-hidden="true">{{ item.icon }}</span>
+                  {{ item.name }}
+                </button>
+              </td>
+              <td>{{ item.moduleName }}</td>
+              <td>{{ item.url }}</td>
+              <td class="row-actions">
+                @if (canDelete() && !item.isSystem) {
+                  <button
+                    class="btn-icon"
+                    type="button"
+                    title="Excluir"
+                    [attr.aria-label]="'Excluir ' + item.name"
+                    (click)="remove(item)"
+                  >
+                    <span class="icon" aria-hidden="true">delete</span>
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty" colspan="4">
+                @if (!list.loading()) {
+                  Nenhum registro encontrado.
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-paginator
+      [length]="list.total()"
+      [pageIndex]="list.query().page - 1"
+      [pageSize]="list.query().pageSize"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      (page)="list.page($event)"
+    />
+  }
+</section>

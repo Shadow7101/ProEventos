@@ -1,0 +1,119 @@
+<header class="page-header">
+  <h1>Usuários</h1>
+  @if (canCreate()) {
+    <a class="btn btn-primary" routerLink="/users/new">
+      <span class="icon" aria-hidden="true">add</span>
+      Novo usuário
+    </a>
+  }
+</header>
+
+<section class="panel">
+  <div class="field search">
+    <label for="f-search">Buscar por nome, e-mail ou cargo</label>
+    <div class="input-box">
+      <input id="f-search" class="control" [formControl]="list.search" maxlength="100" /><span
+        class="icon"
+        aria-hidden="true"
+        >search</span
+      >
+    </div>
+  </div>
+  <div class="loading-slot">
+    @if (list.loading()) {
+      <div class="progress" role="progressbar" aria-label="Carregando"></div>
+    }
+  </div>
+
+  @if (list.error()) {
+    <p role="alert">{{ list.error() }}</p>
+    <button class="btn btn-outline" type="button" (click)="list.load()">Tentar novamente</button>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th appSort="name" [query]="list.query()" (sortChange)="list.sort($event)">Nome</th>
+            <th appSort="email" [query]="list.query()" (sortChange)="list.sort($event)">E-mail</th>
+            <th appSort="position" [query]="list.query()" (sortChange)="list.sort($event)">
+              Cargo
+            </th>
+            <th appSort="isActive" [query]="list.query()" (sortChange)="list.sort($event)">
+              Situação
+            </th>
+            <th scope="col" aria-label="Ações"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of list.items(); track user.id) {
+            <tr>
+              <td>
+                <a class="record-link" [routerLink]="['/users', user.id]">{{ user.name }}</a>
+                @if (user.isAdmin) {
+                  <span
+                    class="icon icon-inline"
+                    role="img"
+                    aria-label="Administrador"
+                    title="Administrador"
+                    >admin_panel_settings</span
+                  >
+                }
+              </td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.position }}</td>
+              <td>
+                <span class="tag" [class.off]="!user.isActive">
+                  {{ user.isActive ? 'Ativo' : 'Bloqueado' }}
+                </span>
+              </td>
+              <td class="row-actions">
+                @if (!isProtected(user)) {
+                  @if (canUpdate()) {
+                    <button
+                      class="btn-icon"
+                      type="button"
+                      [title]="user.isActive ? 'Bloquear' : 'Desbloquear'"
+                      [attr.aria-label]="(user.isActive ? 'Bloquear ' : 'Desbloquear ') + user.name"
+                      (click)="toggleBlock(user)"
+                    >
+                      <span class="icon" aria-hidden="true">{{
+                        user.isActive ? 'block' : 'lock_open'
+                      }}</span>
+                    </button>
+                  }
+                  @if (canDelete()) {
+                    <button
+                      class="btn-icon"
+                      type="button"
+                      title="Excluir"
+                      [attr.aria-label]="'Excluir ' + user.name"
+                      (click)="remove(user)"
+                    >
+                      <span class="icon" aria-hidden="true">delete</span>
+                    </button>
+                  }
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty" colspan="5">
+                @if (!list.loading()) {
+                  Nenhum usuário encontrado.
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-paginator
+      [length]="list.total()"
+      [pageIndex]="list.query().page - 1"
+      [pageSize]="list.query().pageSize"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      (page)="list.page($event)"
+    />
+  }
+</section>

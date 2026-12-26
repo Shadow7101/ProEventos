@@ -1,0 +1,120 @@
+<header class="page-header">
+  <h1>{{ id ? 'Perfil' : 'Novo perfil' }}</h1>
+</header>
+
+@if (loading()) {
+  <div class="progress" role="progressbar" aria-label="Carregando"></div>
+}
+
+@if (!id || role()) {
+  <form class="panel" [formGroup]="form" (ngSubmit)="save()">
+    <div class="stack narrow">
+      <div class="field">
+        <label for="f-name">Nome</label>
+
+        <input id="f-name" class="control" required formControlName="name" maxlength="80" />
+        <small class="field-error">Informe o nome, com pelo menos 3 caracteres.</small>
+      </div>
+      <div class="field">
+        <label for="f-description">Descrição</label>
+
+        <textarea
+          id="f-description"
+          class="control"
+          formControlName="description"
+          rows="2"
+          maxlength="255"
+        ></textarea>
+      </div>
+    </div>
+
+    @if (isAdministratorRole) {
+      <p class="mb-4">O perfil Administrador tem acesso total e não pode ser alterado.</p>
+    } @else if (showPermissions()) {
+      <h2 class="section-title">Permissões</h2>
+      <p class="mb-3">
+        O alcance vai de Próprio (o que a pessoa criou) a Empresa (tudo). Cada nível inclui os
+        anteriores.
+      </p>
+      <div class="table-wrap">
+        <table class="permissions">
+          <thead>
+            <tr>
+              <th scope="col">Recurso</th>
+              @for (action of actions; track action.id) {
+                <th scope="col">{{ action.name }}</th>
+              }
+              <th scope="col">Todas</th>
+            </tr>
+          </thead>
+          @for (module of modules(); track module.name) {
+            <tbody>
+              <tr>
+                <th class="module" scope="rowgroup" [attr.colspan]="actions.length + 2">
+                  {{ module.name }}
+                </th>
+              </tr>
+              @for (resource of module.resources; track resource.id) {
+                <tr>
+                  <th scope="row">{{ resource.name }}</th>
+                  @for (action of actions; track action.id) {
+                    <td>
+                      <select
+                        [attr.aria-label]="action.name + ' em ' + resource.name"
+                        [attr.data-cell]="resource.url + ':' + action.id"
+                        [class.granted]="!!grid()[cell(resource.id, action.id)]"
+                        [disabled]="isLocked(cell(resource.id, action.id))"
+                        (change)="set(resource.id, action.id, $any($event.target).value)"
+                      >
+                        <option value="0" [selected]="!grid()[cell(resource.id, action.id)]">
+                          —
+                        </option>
+                        @for (scope of scopes; track scope.id) {
+                          <option
+                            [value]="scope.id"
+                            [selected]="grid()[cell(resource.id, action.id)] === scope.id"
+                          >
+                            {{ scope.name }}
+                          </option>
+                        }
+                      </select>
+                    </td>
+                  }
+                  <td>
+                    <select
+                      #all
+                      [attr.aria-label]="'Todas as ações em ' + resource.name"
+                      [disabled]="!canSave()"
+                      (change)="setRow(resource.id, all)"
+                    >
+                      <option value="" selected disabled hidden>Aplicar…</option>
+                      <option value="0">—</option>
+                      @for (scope of scopes; track scope.id) {
+                        <option [value]="scope.id">{{ scope.name }}</option>
+                      }
+                    </select>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          }
+        </table>
+      </div>
+    }
+
+    @if (error()) {
+      <p class="error my-4" role="alert">{{ error() }}</p>
+    }
+
+    <div class="actions mt-4">
+      @if (canSave()) {
+        <button class="btn btn-primary" type="submit" [disabled]="saving()">Salvar</button>
+      }
+      <a class="btn" routerLink="/roles">Voltar</a>
+    </div>
+  </form>
+} @else if (error()) {
+  <p class="error mb-4" role="alert">{{ error() }}</p>
+  <button class="btn btn-outline" type="button" (click)="load()">Tentar novamente</button>
+  <a class="btn" routerLink="/roles">Voltar</a>
+}

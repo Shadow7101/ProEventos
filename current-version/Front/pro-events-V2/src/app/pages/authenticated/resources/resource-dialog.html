@@ -1,0 +1,91 @@
+<h2 class="dialog-title">{{ data.id ? 'Recurso' : 'Novo recurso' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="dialog-content">
+    <div class="field">
+      <label for="f-name">Nome</label>
+
+      <input id="f-name" class="control" required formControlName="name" maxlength="256" />
+      <small class="field-error">Informe o nome.</small>
+    </div>
+    <div class="field">
+      <label for="f-url">Endereço (URL)</label>
+
+      <input id="f-url" class="control" required formControlName="url" maxlength="256" />
+      <small class="hint">{{
+        isSystem() ? 'Recurso do sistema: o endereço não muda.' : 'Exemplo: /relatorios'
+      }}</small>
+
+      <small class="field-error">Comece com "/" e use letras minúsculas, números e hífens.</small>
+    </div>
+    <div class="field">
+      <label for="f-moduleId">Módulo</label>
+
+      <select
+        id="f-moduleId"
+        class="control"
+        required
+        formControlName="moduleId"
+        (change)="moduleChanged()"
+      >
+        @for (module of modules(); track module.id) {
+          <option [ngValue]="module.id">{{ module.name }}</option>
+        }
+      </select>
+      <small class="field-error">Escolha o módulo.</small>
+    </div>
+    <div class="field">
+      <label for="f-parentId">Recurso pai</label>
+
+      <select id="f-parentId" class="control" formControlName="parentId">
+        <option [ngValue]="''">Nenhum</option>
+        @for (parent of parents(); track parent.id) {
+          <option [ngValue]="parent.id">{{ parent.name }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-icon">Ícone</label>
+      <div class="input-box">
+        <span class="icon" aria-hidden="true">{{ form.controls.icon.value }}</span>
+        <input id="f-icon" class="control" formControlName="icon" maxlength="256" />
+      </div>
+      <small class="hint">Nome do ícone no Material Symbols, como "event" ou "settings".</small>
+    </div>
+    <div class="field">
+      <label for="f-displayOrder">Ordem no menu</label>
+
+      <input
+        id="f-displayOrder"
+        class="control"
+        required
+        type="number"
+        formControlName="displayOrder"
+        min="0"
+        max="9999"
+      />
+      <small class="field-error">Informe um número inteiro de 0 a 9999.</small>
+    </div>
+    <label class="check">
+      <input type="checkbox" formControlName="isMenu" /><span>Aparece no menu</span></label
+    >
+
+    <label class="check">
+      <input type="checkbox" formControlName="isFeatureEnabled" /><span
+        >Funcionalidade habilitada</span
+      ></label
+    >
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  </div>
+  <div class="dialog-actions">
+    <button class="btn" type="button" (click)="ref.close()">Cancelar</button>
+    @if (canSave()) {
+      <button class="btn btn-primary" type="submit" [disabled]="saving() || !ready()">
+        Salvar
+      </button>
+    }
+  </div>
+</form>

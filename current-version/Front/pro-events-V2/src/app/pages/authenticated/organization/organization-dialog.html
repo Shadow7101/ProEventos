@@ -1,0 +1,49 @@
+<h2 class="dialog-title">{{ data.id ? data.kind.title : data.kind.newLabel }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="dialog-content">
+    <div class="field">
+      <label for="f-name">Nome</label>
+
+      <input id="f-name" class="control" required formControlName="name" maxlength="80" />
+      <small class="field-error">Informe o nome, com pelo menos 2 caracteres.</small>
+    </div>
+
+    @if (data.kind.hasUnit) {
+      <div class="field">
+        <label for="f-unitId">Unidade</label>
+
+        <select id="f-unitId" class="control" required formControlName="unitId">
+          @for (unit of units(); track unit.id) {
+            <option [ngValue]="unit.id">{{ unit.name }}</option>
+          }
+        </select>
+        <small class="field-error">Escolha a unidade.</small>
+      </div>
+    }
+
+    <div class="field">
+      <label for="f-description">Descrição</label>
+
+      <textarea
+        id="f-description"
+        class="control"
+        formControlName="description"
+        rows="3"
+        maxlength="255"
+      ></textarea>
+    </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  </div>
+  <div class="dialog-actions">
+    <button class="btn" type="button" (click)="ref.close()">Cancelar</button>
+    @if (canSave()) {
+      <button class="btn btn-primary" type="submit" [disabled]="saving() || !ready()">
+        Salvar
+      </button>
+    }
+  </div>
+</form>

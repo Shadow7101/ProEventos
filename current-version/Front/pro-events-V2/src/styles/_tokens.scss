@@ -1,0 +1,41 @@
+// Identidade do ProEventos: bastidor azul-noite, ações em cobalto e âmbar de refletor
+// para "você está aqui". Para mudar a aparência do sistema, comece por aqui.
+// Listas suspensas abertas a partir da moldura escura continuam claras.
+:root,
+.backstage .dropdown-panel {
+  --primary: #3346d3;
+  --primary-hover: #2839b8;
+  --primary-soft: #e8ebfd;
+  --on-primary: #ffffff;
+
+  --surface: #ffffff;
+  --text: #1c1e2b;
+  --muted: #5b6075;
+  --border: #8a8fa6;
+  --line: #e2e4ee;
+  --danger: #b3261e;
+
+  --night: #1b1e3f;
+  --night-active: #2c3163;
+  --spotlight: #ffb000;
+  --mist: #f3f4f9;
+
+  --radius: 8px;
+  --radius-panel: 14px;
+  --control-height: 42px;
+
+  --font: Figtree, system-ui, sans-serif;
+  --display: 'Bricolage Grotesque', Figtree, sans-serif;
+}
+
+// Moldura escura: barra superior e menu lateral.
+.backstage {
+  --primary: #ffb000;
+  --surface: #1b1e3f;
+  --text: #f4f5fc;
+  --muted: #b9bddb;
+  --border: #6d72a0;
+  --line: #34385f;
+  --mist: #262a52;
+  color: var(--text);
+}

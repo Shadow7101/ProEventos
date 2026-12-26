@@ -1,0 +1,91 @@
+<header class="page-header">
+  <h1>{{ kind.title }}</h1>
+  @if (canCreate()) {
+    <button class="btn btn-primary" type="button" (click)="open(null)">
+      <span class="icon" aria-hidden="true">add</span>
+      {{ kind.newLabel }}
+    </button>
+  }
+</header>
+
+<section class="panel">
+  <div class="field search">
+    <label for="f-search">Buscar por nome</label>
+    <div class="input-box">
+      <input id="f-search" class="control" [formControl]="list.search" maxlength="100" /><span
+        class="icon"
+        aria-hidden="true"
+        >search</span
+      >
+    </div>
+  </div>
+  <div class="loading-slot">
+    @if (list.loading()) {
+      <div class="progress" role="progressbar" aria-label="Carregando"></div>
+    }
+  </div>
+
+  @if (list.error()) {
+    <p role="alert">{{ list.error() }}</p>
+    <button class="btn btn-outline" type="button" (click)="list.load()">Tentar novamente</button>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th appSort="name" [query]="list.query()" (sortChange)="list.sort($event)">Nome</th>
+            @if (kind.hasUnit) {
+              <th appSort="unitName" [query]="list.query()" (sortChange)="list.sort($event)">
+                Unidade
+              </th>
+            }
+            <th scope="col" aria-label="Ações"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of list.items(); track item.id) {
+            <tr>
+              <td>
+                <button type="button" class="record-link" (click)="open(item.id)">
+                  {{ item.name }}
+                </button>
+              </td>
+              @if (kind.hasUnit) {
+                <td>{{ item.unitName }}</td>
+              }
+              <td class="row-actions">
+                @if (canDelete()) {
+                  <button
+                    class="btn-icon"
+                    type="button"
+                    title="Excluir"
+                    [attr.aria-label]="'Excluir ' + item.name"
+                    (click)="remove(item)"
+                  >
+                    <span class="icon" aria-hidden="true">delete</span>
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty" [attr.colspan]="kind.hasUnit ? 3 : 2">
+                @if (!list.loading()) {
+                  Nenhum registro encontrado.
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-paginator
+      [length]="list.total()"
+      [pageIndex]="list.query().page - 1"
+      [pageSize]="list.query().pageSize"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      (page)="list.page($event)"
+    />
+  }
+</section>

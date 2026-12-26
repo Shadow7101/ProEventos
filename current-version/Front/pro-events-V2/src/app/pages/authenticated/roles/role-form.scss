@@ -1,0 +1,49 @@
+.permissions {
+  border-collapse: collapse;
+}
+
+.permissions th,
+.permissions td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.permissions thead th,
+.permissions .module {
+  font-weight: 600;
+}
+
+.permissions thead th {
+  color: var(--muted);
+}
+
+.permissions .module {
+  padding-top: 20px;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+
+.permissions tbody tr:hover {
+  background: var(--mist);
+}
+
+.permissions select.granted {
+  border-color: var(--primary);
+  background: #e8ebfd;
+  font-weight: 600;
+}
+
+.permissions select {
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.permissions select:disabled {
+  opacity: 0.5;
+}

@@ -1,0 +1,61 @@
+<h2 class="dialog-title">{{ data.id ? 'Módulo' : 'Novo módulo' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div class="dialog-content">
+    <div class="field">
+      <label for="f-name">Nome</label>
+
+      <input id="f-name" class="control" required formControlName="name" maxlength="80" />
+      <small class="field-error">Informe o nome, com pelo menos 2 caracteres.</small>
+    </div>
+    <div class="field">
+      <label for="f-icon">Ícone</label>
+      <div class="input-box">
+        <span class="icon" aria-hidden="true">{{ form.controls.icon.value }}</span>
+        <input id="f-icon" class="control" formControlName="icon" maxlength="50" />
+      </div>
+      <small class="hint">Nome do ícone no Material Symbols, como "event" ou "settings".</small>
+    </div>
+    <div class="field">
+      <label for="f-displayOrder">Ordem no menu</label>
+
+      <input
+        id="f-displayOrder"
+        class="control"
+        required
+        type="number"
+        formControlName="displayOrder"
+        min="0"
+        max="9999"
+      />
+      <small class="field-error">Informe um número inteiro de 0 a 9999.</small>
+    </div>
+    <div class="field">
+      <label for="f-description">Descrição</label>
+
+      <textarea
+        id="f-description"
+        class="control"
+        formControlName="description"
+        rows="3"
+        maxlength="255"
+      ></textarea>
+    </div>
+
+    @if (data.id && ready()) {
+      <p>Recursos: {{ resources().join(', ') || 'nenhum' }}</p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  </div>
+  <div class="dialog-actions">
+    <button class="btn" type="button" (click)="ref.close()">Cancelar</button>
+    @if (canSave()) {
+      <button class="btn btn-primary" type="submit" [disabled]="saving() || !ready()">
+        Salvar
+      </button>
+    }
+  </div>
+</form>

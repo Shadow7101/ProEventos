@@ -1,0 +1,122 @@
+<header class="page-header">
+  <h1>{{ id ? 'Evento' : 'Novo evento' }}</h1>
+</header>
+
+@if (loading()) {
+  <div class="progress" role="progressbar" aria-label="Carregando"></div>
+}
+
+@if (ready()) {
+  <form class="panel form-panel" [formGroup]="form" (ngSubmit)="save()">
+    <div class="form-grid">
+      <div class="field span-2">
+        <label for="f-name">Tema</label>
+
+        <input id="f-name" class="control" required formControlName="name" maxlength="100" />
+        <small class="field-error">Informe o tema, de 4 a 100 caracteres.</small>
+      </div>
+      <div class="field span-2">
+        <label for="f-location">Local</label>
+
+        <input
+          id="f-location"
+          class="control"
+          required
+          formControlName="location"
+          maxlength="150"
+        />
+        <small class="field-error">Informe o local.</small>
+      </div>
+      <div class="field">
+        <label for="f-startDate">Início</label>
+
+        <input
+          id="f-startDate"
+          class="control"
+          required
+          formControlName="startDate"
+          type="datetime-local"
+        />
+        <small class="field-error">Informe a data e a hora de início.</small>
+      </div>
+      <div class="field">
+        <label for="f-endDate">Término (opcional)</label>
+
+        <input id="f-endDate" class="control" formControlName="endDate" type="datetime-local" />
+      </div>
+
+      @if (form.hasError('endBeforeStart')) {
+        <p class="error sm:col-span-2" role="alert">O término não pode ser antes do início.</p>
+      }
+
+      <div class="field">
+        <label for="f-capacity">Quantidade de pessoas</label>
+
+        <input
+          id="f-capacity"
+          class="control"
+          required
+          formControlName="capacity"
+          type="number"
+          min="1"
+          max="120000"
+        />
+        <small class="field-error">Informe de 1 a 120.000.</small>
+      </div>
+      <div class="field">
+        <label for="f-contactPhone">Telefone de contato</label>
+
+        <input id="f-contactPhone" class="control" formControlName="contactPhone" maxlength="20" />
+      </div>
+      <div class="field span-2">
+        <label for="f-contactEmail">E-mail de contato</label>
+
+        <input
+          id="f-contactEmail"
+          class="control"
+          formControlName="contactEmail"
+          type="email"
+          maxlength="120"
+        />
+        <small class="field-error">Informe um e-mail válido.</small>
+      </div>
+      <div class="field span-2">
+        <label for="f-imageUrl">Endereço (URL) da imagem</label>
+
+        <input
+          id="f-imageUrl"
+          class="control"
+          formControlName="imageUrl"
+          type="url"
+          maxlength="500"
+        />
+      </div>
+      <div class="field span-2">
+        <label for="f-description">Descrição</label>
+
+        <textarea
+          id="f-description"
+          class="control"
+          formControlName="description"
+          rows="4"
+          maxlength="1000"
+        ></textarea>
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="error mb-4" role="alert">{{ error() }}</p>
+    }
+
+    <div class="actions">
+      @if (canSave()) {
+        <button class="btn btn-primary" type="submit" [disabled]="saving()">Salvar</button>
+      }
+      <a class="btn" routerLink="/events">Voltar</a>
+    </div>
+  </form>
+} @else if (error()) {
+  <p class="error mb-4" role="alert">{{ error() }}</p>
+  <button class="btn btn-outline" type="button" (click)="load()">Tentar novamente</button>
+  <a class="btn" routerLink="/events">Voltar</a>
+}

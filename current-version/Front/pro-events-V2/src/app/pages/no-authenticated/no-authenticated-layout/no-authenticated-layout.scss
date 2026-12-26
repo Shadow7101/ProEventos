@@ -1,0 +1,22 @@
+.auth-layout {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 16px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, #3b4186, #1b1e3f 70%);
+}
+
+/* Cordão do crachá. */
+.auth-layout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 80px;
+  background: var(--spotlight);
+}

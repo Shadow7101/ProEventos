@@ -1,0 +1,135 @@
+<header class="toolbar backstage">
+  <button
+    class="btn-icon"
+    type="button"
+    aria-label="Abrir ou fechar o menu"
+    aria-controls="sidebar"
+    [attr.aria-expanded]="opened()"
+    (click)="opened.set(!opened())"
+  >
+    <span class="icon" aria-hidden="true">menu</span>
+  </button>
+  <a routerLink="/home" class="brand">ProEventos</a>
+  <span class="spacer"></span>
+
+  <details appDropdown #account class="dropdown account">
+    <summary class="btn">
+      <span class="icon" aria-hidden="true">account_circle</span>
+      {{ auth.user()?.firstName }}
+    </summary>
+    <div class="dropdown-panel" (click)="close(account)">
+      <a class="menu-item" routerLink="/change-password">
+        <span class="icon" aria-hidden="true">key</span>
+        Trocar senha
+      </a>
+      <button class="menu-item" type="button" (click)="auth.logout()">
+        <span class="icon" aria-hidden="true">logout</span>
+        Sair
+      </button>
+    </div>
+  </details>
+</header>
+
+<div class="container">
+  <aside
+    id="sidebar"
+    class="sidebar backstage"
+    [class.open]="opened()"
+    (keydown.escape)="closeIfSmall()"
+  >
+    @if (module(); as current) {
+      <div class="modules">
+        <span class="modules-label">Módulo</span>
+        <details appDropdown #switcher class="dropdown module-switcher">
+          <summary class="control select" [attr.aria-label]="'Módulo: ' + current.name">
+            <span class="icon" aria-hidden="true">{{ current.icon }}</span>
+            {{ current.name }}
+          </summary>
+          <div class="dropdown-panel">
+            @for (option of access.modules(); track option.name) {
+              <button
+                class="menu-item"
+                type="button"
+                [attr.aria-current]="option.name === current.name"
+                (click)="choose(option.name, switcher)"
+              >
+                <span class="icon" aria-hidden="true">{{ option.icon }}</span>
+                {{ option.name }}
+              </button>
+            }
+          </div>
+        </details>
+      </div>
+    }
+
+    <nav (click)="closeIfSmall()">
+      <a class="nav-link" routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="icon" aria-hidden="true">home</span>
+        Início
+      </a>
+
+      @for (item of module()?.items; track item.id) {
+        <div class="entry" [class.expandable]="item.children.length">
+          <a
+            class="nav-link"
+            [routerLink]="item.url"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >
+            <span class="icon" aria-hidden="true">{{ item.icon }}</span>
+            {{ item.resource }}
+          </a>
+          @if (item.children.length) {
+            <button
+              type="button"
+              class="btn-icon toggle"
+              [attr.aria-expanded]="!closed().has(item.id)"
+              [attr.aria-label]="
+                (closed().has(item.id) ? 'Expandir ' : 'Recolher ') + item.resource
+              "
+              (click)="toggle(item.id, $event)"
+            >
+              <span class="icon" aria-hidden="true">
+                {{ closed().has(item.id) ? 'chevron_right' : 'expand_more' }}
+              </span>
+            </button>
+          }
+        </div>
+        @if (!closed().has(item.id)) {
+          @for (child of item.children; track child.id) {
+            <a
+              class="nav-link child"
+              [routerLink]="child.url"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              <span class="icon" aria-hidden="true">{{ child.icon }}</span>
+              {{ child.resource }}
+            </a>
+          }
+        }
+      }
+    </nav>
+
+    @if (access.error()) {
+      <div class="menu-error" role="alert">
+        <p>{{ access.error() }}</p>
+        <button class="btn btn-outline" type="button" (click)="access.load()">
+          Tentar novamente
+        </button>
+      </div>
+    } @else if (!access.loaded()) {
+      <div class="progress" role="progressbar" aria-label="Carregando o menu"></div>
+    }
+  </aside>
+
+  @if (small() && opened()) {
+    <div class="backdrop" (click)="opened.set(false)"></div>
+  }
+
+  <main>
+    <div class="page">
+      <router-outlet />
+    </div>
+  </main>
+</div>

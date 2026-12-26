@@ -1,0 +1,86 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--text);
+  color-scheme: light;
+  font: 0.875rem/1.43 var(--font);
+}
+
+h1,
+h2,
+.brand {
+  font-family: var(--display);
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.backstage :focus-visible {
+  outline-color: var(--spotlight);
+}
+
+// Ícones do Material Symbols: é só uma fonte, sem componentes. Os nomes vêm do cadastro.
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  overflow: hidden; // um nome desconhecido não pode desalinhar a tela
+  font-family: 'Material Symbols Outlined';
+  font-size: 1.5rem;
+  font-weight: normal;
+  line-height: 1;
+  white-space: nowrap;
+  direction: ltr;
+  user-select: none;
+  vertical-align: middle;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon-inline {
+  margin-left: 4px;
+  font-size: 1.125rem;
+}

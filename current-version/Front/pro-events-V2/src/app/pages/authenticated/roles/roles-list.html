@@ -1,0 +1,81 @@
+<header class="page-header">
+  <h1>Perfis</h1>
+  @if (canCreate()) {
+    <a class="btn btn-primary" routerLink="/roles/new">
+      <span class="icon" aria-hidden="true">add</span>
+      Novo perfil
+    </a>
+  }
+</header>
+
+<section class="panel">
+  <div class="field search">
+    <label for="f-search">Buscar por nome</label>
+    <div class="input-box">
+      <input id="f-search" class="control" [formControl]="list.search" maxlength="100" /><span
+        class="icon"
+        aria-hidden="true"
+        >search</span
+      >
+    </div>
+  </div>
+  <div class="loading-slot">
+    @if (list.loading()) {
+      <div class="progress" role="progressbar" aria-label="Carregando"></div>
+    }
+  </div>
+
+  @if (list.error()) {
+    <p role="alert">{{ list.error() }}</p>
+    <button class="btn btn-outline" type="button" (click)="list.load()">Tentar novamente</button>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col" aria-label="Ações"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (role of list.items(); track role.id) {
+            <tr>
+              <td>
+                <a class="record-link" [routerLink]="['/roles', role.id]">{{ role.name }}</a>
+              </td>
+              <td class="row-actions">
+                @if (canDelete() && role.id !== administratorRoleId) {
+                  <button
+                    class="btn-icon"
+                    type="button"
+                    title="Excluir"
+                    [attr.aria-label]="'Excluir ' + role.name"
+                    (click)="remove(role)"
+                  >
+                    <span class="icon" aria-hidden="true">delete</span>
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty" colspan="2">
+                @if (!list.loading()) {
+                  Nenhum perfil encontrado.
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-paginator
+      [length]="list.total()"
+      [pageIndex]="list.query().page - 1"
+      [pageSize]="list.query().pageSize"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      (page)="list.page($event)"
+    />
+  }
+</section>
