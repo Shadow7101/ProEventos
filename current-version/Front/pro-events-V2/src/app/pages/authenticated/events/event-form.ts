@@ -1,4 +1,5 @@
 import { Toast } from '../../../ui/toast';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import {
   AbstractControl,
@@ -7,8 +8,9 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, map } from 'rxjs';
 import { AccessService } from '../../../core/access/access.service';
 import { SecurityAction } from '../../../core/access/security-actions';
 import { apiErrorMessage } from '../../../core/api-error';
@@ -26,7 +28,7 @@ const optional = (value: string): string | null => value.trim() || null;
 
 @Component({
   selector: 'app-event-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './event-form.html',
 })
 export class EventForm {
@@ -54,6 +56,12 @@ export class EventForm {
       contactPhone: ['', Validators.maxLength(20)],
     },
     { validators: endAfterStart },
+  );
+
+  /** O que o ingresso ao lado do formulário mostra. */
+  protected readonly preview = toSignal(
+    this.form.valueChanges.pipe(map(() => this.form.getRawValue())),
+    { initialValue: this.form.getRawValue() },
   );
 
   protected readonly loading = signal(false);

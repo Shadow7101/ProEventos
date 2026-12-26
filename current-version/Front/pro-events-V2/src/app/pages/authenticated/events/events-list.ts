@@ -2,7 +2,7 @@ import { Dialog } from '../../../ui/dialog';
 import { Toast } from '../../../ui/toast';
 import { Paginator } from '../../../ui/paginator';
 import { SortHeader } from '../../../ui/sort-header';
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -16,7 +16,7 @@ import { EventsApi, EVENTS_RESOURCE, EventSummary } from './events.api';
 
 @Component({
   selector: 'app-events-list',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, Paginator, SortHeader],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, Paginator, SortHeader],
   templateUrl: './events-list.html',
 })
 export class EventsList {

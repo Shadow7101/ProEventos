@@ -3,8 +3,8 @@
 // Listas suspensas abertas a partir da moldura escura continuam claras.
 :root,
 .backstage .dropdown-panel {
-  --primary: #3346d3;
-  --primary-hover: #2839b8;
+  --primary: #3a3fd4;
+  --primary-hover: #2d31b4;
   --primary-soft: #e8ebfd;
   --on-primary: #ffffff;
 
@@ -12,17 +12,17 @@
   --text: #1c1e2b;
   --muted: #5b6075;
   --border: #8a8fa6;
-  --line: #e2e4ee;
+  --line: #dfdeeb;
   --danger: #b3261e;
 
-  --night: #1b1e3f;
-  --night-active: #2c3163;
+  --night: #1a1840;
+  --night-active: #2e2b66;
   --spotlight: #ffb000;
-  --mist: #f3f4f9;
+  --mist: #f4f4fa;
 
   --radius: 8px;
   --radius-panel: 14px;
-  --control-height: 42px;
+  --control-height: 44px;
 
   --font: Figtree, system-ui, sans-serif;
   --display: 'Bricolage Grotesque', Figtree, sans-serif;
@@ -31,7 +31,7 @@
 // Moldura escura: barra superior e menu lateral.
 .backstage {
   --primary: #ffb000;
-  --surface: #1b1e3f;
+  --surface: #1a1840;
   --text: #f4f5fc;
   --muted: #b9bddb;
   --border: #6d72a0;

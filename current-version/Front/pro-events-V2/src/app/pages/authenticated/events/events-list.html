@@ -8,7 +8,7 @@
   }
 </header>
 
-<section class="panel">
+<div class="list">
   <div class="field search">
     <label for="f-search">Buscar por tema ou local</label>
     <div class="input-box">
@@ -30,15 +30,15 @@
     <button class="btn btn-outline" type="button" (click)="list.load()">Tentar novamente</button>
   } @else {
     <div class="table-wrap">
-      <table class="data-table">
+      <table class="tickets">
         <thead>
           <tr>
+            <th appSort="startDate" [query]="list.query()" (sortChange)="list.sort($event)">
+              Início
+            </th>
             <th appSort="name" [query]="list.query()" (sortChange)="list.sort($event)">Tema</th>
             <th appSort="location" [query]="list.query()" (sortChange)="list.sort($event)">
               Local
-            </th>
-            <th appSort="startDate" [query]="list.query()" (sortChange)="list.sort($event)">
-              Início
             </th>
             <th appSort="capacity" [query]="list.query()" (sortChange)="list.sort($event)">
               Pessoas
@@ -51,20 +51,20 @@
         <tbody>
           @for (event of list.items(); track event.id) {
             <tr>
-              <td>
+              <td class="stub">
+                <time [attr.datetime]="event.startDate">
+                  <b>{{ event.startDate | date: 'dd' }}</b>
+                  <strong>{{ event.startDate | date: 'MMM' }}</strong>
+                  <span>{{ event.startDate | date: 'yyyy, HH:mm' }}</span>
+                </time>
+              </td>
+              <td class="title">
                 <a class="record-link" [routerLink]="['/events', event.id]">{{ event.name }}</a>
               </td>
-              <td>{{ event.location }}</td>
-              <td>
-                <div class="date-cell">
-                  <time class="ticket" [attr.datetime]="event.startDate">
-                    <b>{{ event.startDate | date: 'dd' }}</b>
-                    <span>{{ event.startDate | date: 'MMM' }}</span>
-                  </time>
-                  <span class="nowrap">{{ event.startDate | date: 'yyyy, HH:mm' }}</span>
-                </div>
+              <td class="place">
+                <span class="icon" aria-hidden="true">location_on</span>{{ event.location }}
               </td>
-              <td>{{ event.capacity }}</td>
+              <td class="people">{{ event.capacity | number }}</td>
               @if (canDelete()) {
                 <td class="row-actions">
                   <button
@@ -100,4 +100,4 @@
       (page)="list.page($event)"
     />
   }
-</section>
+</div>

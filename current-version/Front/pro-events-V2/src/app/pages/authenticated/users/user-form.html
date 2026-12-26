@@ -8,96 +8,115 @@
 
 @if (!id || user()) {
   <form class="panel form-panel" [formGroup]="form" (ngSubmit)="save()">
-    <div class="form-grid">
-      <div class="field">
-        <label for="f-firstName">Nome</label>
-
-        <input
-          id="f-firstName"
-          class="control"
-          required
-          formControlName="firstName"
-          maxlength="80"
-        />
-        <small class="field-error">Informe o nome.</small>
-      </div>
-      <div class="field">
-        <label for="f-lastName">Sobrenome</label>
-
-        <input id="f-lastName" class="control" required formControlName="lastName" maxlength="80" />
-        <small class="field-error">Informe o sobrenome.</small>
-      </div>
-      <div class="field">
-        <label for="f-email">E-mail</label>
-
-        <input
-          id="f-email"
-          class="control"
-          required
-          formControlName="email"
-          type="email"
-          maxlength="120"
-          autocomplete="off"
-        />
-        <small class="field-error">Informe um e-mail válido.</small>
-      </div>
-      <div class="field">
-        <label for="f-position">Cargo</label>
-
-        <input id="f-position" class="control" required formControlName="position" maxlength="80" />
-        <small class="field-error">Informe o cargo.</small>
-      </div>
-
-      @if (!isSelf) {
-        <div class="field span-2">
-          <label for="f-password">{{ id ? 'Nova senha (opcional)' : 'Senha (opcional)' }}</label>
-          <input
-            id="f-password"
-            class="control"
-            type="password"
-            formControlName="password"
-            autocomplete="new-password"
-          />
-          <small class="hint">{{
-            id ? 'Em branco, a senha não muda.' : 'Em branco, a pessoa usa "Esqueci minha senha".'
-          }}</small>
-
-          <small class="field-error">{{ passwordRule }}</small>
-        </div>
-      }
-    </div>
-    <div class="form-grid three mt-4">
-      @for (kind of links(); track kind.key) {
+    <section class="form-section">
+      <h2>Dados pessoais</h2>
+      <div class="form-grid">
         <div class="field">
-          <span class="label">{{ kind.label }}</span>
-          <app-multi-select
-            [formControlName]="kind.key"
-            [label]="kind.label"
-            [options]="kind.options"
-            [optionDisabled]="kind.disabled"
+          <label for="f-firstName">Nome</label>
+
+          <input
+            id="f-firstName"
+            class="control"
+            required
+            formControlName="firstName"
+            maxlength="80"
           />
+          <small class="field-error">Informe o nome.</small>
         </div>
+        <div class="field">
+          <label for="f-lastName">Sobrenome</label>
+
+          <input
+            id="f-lastName"
+            class="control"
+            required
+            formControlName="lastName"
+            maxlength="80"
+          />
+          <small class="field-error">Informe o sobrenome.</small>
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+
+          <input
+            id="f-email"
+            class="control"
+            required
+            formControlName="email"
+            type="email"
+            maxlength="120"
+            autocomplete="off"
+          />
+          <small class="field-error">Informe um e-mail válido.</small>
+        </div>
+        <div class="field">
+          <label for="f-position">Cargo</label>
+
+          <input
+            id="f-position"
+            class="control"
+            required
+            formControlName="position"
+            maxlength="80"
+          />
+          <small class="field-error">Informe o cargo.</small>
+        </div>
+
+        @if (!isSelf) {
+          <div class="field span-2">
+            <label for="f-password">{{ id ? 'Nova senha (opcional)' : 'Senha (opcional)' }}</label>
+            <input
+              id="f-password"
+              class="control"
+              type="password"
+              formControlName="password"
+              autocomplete="new-password"
+            />
+            <small class="hint">{{
+              id ? 'Em branco, a senha não muda.' : 'Em branco, a pessoa usa "Esqueci minha senha".'
+            }}</small>
+
+            <small class="field-error">{{ passwordRule }}</small>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Acesso</h2>
+      <div class="form-grid three">
+        @for (kind of links(); track kind.key) {
+          <div class="field">
+            <span class="label">{{ kind.label }}</span>
+            <app-multi-select
+              [formControlName]="kind.key"
+              [label]="kind.label"
+              [options]="kind.options"
+              [optionDisabled]="kind.disabled"
+            />
+          </div>
+        }
+      </div>
+
+      @if (noRole() && !form.controls.isAdmin.value) {
+        <p class="mb-4">Sem perfil, o usuário não vê nenhum item no menu.</p>
       }
-    </div>
 
-    @if (noRole() && !form.controls.isAdmin.value) {
-      <p class="mb-4">Sem perfil, o usuário não vê nenhum item no menu.</p>
-    }
-
-    <div class="stack mb-4">
-      @if (!isSelf) {
+      <div class="stack mb-4">
+        @if (!isSelf) {
+          <label class="check">
+            <input type="checkbox" formControlName="mustChangePassword" /><span
+              >Exigir troca de senha no próximo acesso</span
+            ></label
+          >
+        }
         <label class="check">
-          <input type="checkbox" formControlName="mustChangePassword" /><span
-            >Exigir troca de senha no próximo acesso</span
+          <input type="checkbox" formControlName="isAdmin" /><span
+            >Administrador (acesso total)</span
           ></label
         >
-      }
-      <label class="check">
-        <input type="checkbox" formControlName="isAdmin" /><span
-          >Administrador (acesso total)</span
-        ></label
-      >
-    </div>
+      </div>
+    </section>
 
     @if (error()) {
       <p class="error mb-4" role="alert">{{ error() }}</p>
