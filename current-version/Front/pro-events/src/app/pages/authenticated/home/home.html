@@ -1,0 +1,26 @@
+<header class="page-header">
+  <h1>Olá, {{ auth.user()?.firstName }}</h1>
+</header>
+
+@for (module of access.modules(); track module.name) {
+  <section class="mb-8">
+    <h2>
+      <mat-icon aria-hidden="true">{{ module.icon }}</mat-icon
+      >{{ module.name }}
+    </h2>
+    <ul>
+      @for (item of module.items; track item.id) {
+        <li>
+          <a [routerLink]="item.url">
+            <mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>
+            {{ item.resource }}
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+} @empty {
+  @if (access.loaded()) {
+    <p class="lead">Seu perfil ainda não dá acesso a nenhuma tela. Fale com o administrador.</p>
+  }
+}

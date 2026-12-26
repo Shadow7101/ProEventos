@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>{{ data.id ? 'Módulo' : 'Novo módulo' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content class="flex flex-col gap-2">
+    <mat-form-field appearance="outline">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" maxlength="80" />
+      <mat-error>Informe o nome, com pelo menos 2 caracteres.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Ícone</mat-label>
+      <mat-icon matPrefix class="mx-3">{{ form.controls.icon.value }}</mat-icon>
+      <input matInput formControlName="icon" maxlength="50" />
+      <mat-hint>Nome do ícone no Material Symbols, como "event" ou "settings".</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="mt-2">
+      <mat-label>Ordem no menu</mat-label>
+      <input matInput type="number" formControlName="displayOrder" min="0" max="9999" />
+      <mat-error>Informe um número inteiro de 0 a 9999.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput formControlName="description" rows="3" maxlength="255"></textarea>
+    </mat-form-field>
+
+    @if (data.id && ready()) {
+      <p>Recursos: {{ resources().join(', ') || 'nenhum' }}</p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    @if (canSave()) {
+      <button matButton="filled" type="submit" [disabled]="saving() || !ready()">Salvar</button>
+    }
+  </mat-dialog-actions>
+</form>

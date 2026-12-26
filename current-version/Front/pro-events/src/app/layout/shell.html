@@ -1,0 +1,120 @@
+<mat-toolbar class="toolbar backstage">
+  <button
+    matIconButton
+    type="button"
+    aria-label="Abrir ou fechar o menu"
+    (click)="sidenav.toggle()"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <a routerLink="/home" class="brand">ProEventos</a>
+  <span class="spacer"></span>
+  <button matButton type="button" [matMenuTriggerFor]="account">
+    <mat-icon>account_circle</mat-icon>
+    {{ auth.user()?.firstName }}
+  </button>
+</mat-toolbar>
+
+<mat-menu #account="matMenu">
+  <a mat-menu-item routerLink="/change-password">
+    <mat-icon>key</mat-icon>
+    Trocar senha
+  </a>
+  <button mat-menu-item type="button" (click)="auth.logout()">
+    <mat-icon>logout</mat-icon>
+    Sair
+  </button>
+</mat-menu>
+
+<mat-sidenav-container class="container">
+  <mat-sidenav #sidenav class="backstage" [mode]="small() ? 'over' : 'side'" [opened]="!small()">
+    @if (module(); as current) {
+      <mat-form-field appearance="outline" class="modules" subscriptSizing="dynamic">
+        <mat-label>Módulo</mat-label>
+        <mat-icon matPrefix>{{ current.icon }}</mat-icon>
+        <mat-select [value]="current.name" (selectionChange)="choose($event.value)">
+          @for (option of access.modules(); track option.name) {
+            <mat-option [value]="option.name">
+              <mat-icon>{{ option.icon }}</mat-icon>
+              {{ option.name }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+
+    <nav (click)="small() && sidenav.close()">
+      <mat-nav-list>
+        <a
+          mat-list-item
+          routerLink="/home"
+          routerLinkActive
+          #home="routerLinkActive"
+          [activated]="home.isActive"
+        >
+          <mat-icon matListItemIcon>home</mat-icon>
+          <span matListItemTitle>Início</span>
+        </a>
+
+        @for (item of module()?.items; track item.id) {
+          <div class="entry" [class.expandable]="item.children.length">
+            <a
+              mat-list-item
+              [routerLink]="item.url"
+              routerLinkActive
+              #link="routerLinkActive"
+              [activated]="link.isActive"
+            >
+              <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+              <span matListItemTitle>{{ item.resource }}</span>
+            </a>
+            @if (item.children.length) {
+              <button
+                matIconButton
+                type="button"
+                class="toggle"
+                [attr.aria-expanded]="!closed().has(item.id)"
+                [attr.aria-label]="
+                  (closed().has(item.id) ? 'Expandir ' : 'Recolher ') + item.resource
+                "
+                (click)="toggle(item.id, $event)"
+              >
+                <mat-icon>{{ closed().has(item.id) ? 'chevron_right' : 'expand_more' }}</mat-icon>
+              </button>
+            }
+          </div>
+          @if (!closed().has(item.id)) {
+            @for (child of item.children; track child.id) {
+              <a
+                mat-list-item
+                class="child"
+                [routerLink]="child.url"
+                routerLinkActive
+                #childLink="routerLinkActive"
+                [activated]="childLink.isActive"
+              >
+                <mat-icon matListItemIcon>{{ child.icon }}</mat-icon>
+                <span matListItemTitle>{{ child.resource }}</span>
+              </a>
+            }
+          }
+        }
+      </mat-nav-list>
+    </nav>
+
+    @if (access.error()) {
+      <div class="menu-error" role="alert">
+        <p>{{ access.error() }}</p>
+        <button matButton="outlined" type="button" (click)="access.load()">Tentar novamente</button>
+      </div>
+    } @else if (!access.loaded()) {
+      <mat-progress-bar mode="indeterminate" aria-label="Carregando o menu" />
+    }
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main>
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

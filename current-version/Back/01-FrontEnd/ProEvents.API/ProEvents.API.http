@@ -5,7 +5,8 @@ Accept: application/json
 
 ###
 
-GET {{ProEvents.API_HostAddress}}/eventos/
+GET {{ProEvents.API_HostAddress}}/api/events
 Accept: application/json
+Authorization: Bearer {{token}}
 
 ###

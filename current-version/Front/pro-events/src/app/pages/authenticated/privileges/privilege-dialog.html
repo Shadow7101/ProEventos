@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>{{ data.id ? 'Permissão' : 'Nova permissão' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content class="flex flex-col gap-2">
+    <mat-form-field appearance="outline">
+      <mat-label>Perfil</mat-label>
+      <mat-select formControlName="roleId">
+        @for (role of roles(); track role.id) {
+          <mat-option [value]="role.id">{{ role.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha o perfil.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Recurso</mat-label>
+      <mat-select formControlName="resourceId">
+        @for (resource of resources(); track resource.id) {
+          <mat-option [value]="resource.id">
+            {{ resource.moduleName }} – {{ resource.name }}
+          </mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha o recurso.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Ação</mat-label>
+      <mat-select formControlName="securityActionId">
+        @for (action of actions; track action.id) {
+          <mat-option [value]="action.id">{{ action.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha a ação.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Alcance</mat-label>
+      <mat-select formControlName="scopeId">
+        @for (scope of scopes; track scope.id) {
+          <mat-option [value]="scope.id">{{ scope.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha o alcance.</mat-error>
+    </mat-form-field>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    @if (canSave()) {
+      <button matButton="filled" type="submit" [disabled]="saving() || !ready()">Salvar</button>
+    }
+  </mat-dialog-actions>
+</form>

@@ -11,4 +11,7 @@
   <Folder Name="/04-Data/">
     <Project Path="04-Data/ProEvents.Infraestrucure/ProEvents.Infraestrucure.csproj" Id="e63c7fa7-1b03-401e-a59d-59868efe7d2b" />
   </Folder>
+  <Folder Name="/05-Tests/">
+    <Project Path="05-Tests/ProEvents.Tests/ProEvents.Tests.csproj" />
+  </Folder>
 </Solution>

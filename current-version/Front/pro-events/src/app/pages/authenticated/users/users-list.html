@@ -1,0 +1,117 @@
+<header class="page-header">
+  <h1>Usuários</h1>
+  @if (canCreate()) {
+    <a matButton="filled" routerLink="/users/new">
+      <mat-icon>add</mat-icon>
+      Novo usuário
+    </a>
+  }
+</header>
+
+<section class="panel">
+  <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+    <mat-label>Buscar por nome, e-mail ou cargo</mat-label>
+    <input matInput [formControl]="list.search" maxlength="100" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="loading-slot">
+    @if (list.loading()) {
+      <mat-progress-bar mode="indeterminate" aria-label="Carregando" />
+    }
+  </div>
+
+  @if (list.error()) {
+    <p role="alert">{{ list.error() }}</p>
+    <button matButton="outlined" type="button" (click)="list.load()">Tentar novamente</button>
+  } @else {
+    <div class="overflow-x-auto">
+      <table
+        mat-table
+        class="w-full"
+        [dataSource]="list.items()"
+        matSort
+        (matSortChange)="list.sort($event)"
+      >
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+          <td mat-cell *matCellDef="let user">
+            <a class="record-link" [routerLink]="['/users', user.id]">{{ user.name }}</a>
+            @if (user.isAdmin) {
+              <mat-icon inline class="ml-1" matTooltip="Administrador"
+                >admin_panel_settings</mat-icon
+              >
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>E-mail</th>
+          <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="position">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Cargo</th>
+          <td mat-cell *matCellDef="let user">{{ user.position }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="isActive">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Situação</th>
+          <td mat-cell *matCellDef="let user">
+            <span class="tag" [class.off]="!user.isActive">
+              {{ user.isActive ? 'Ativo' : 'Bloqueado' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let user" class="text-right whitespace-nowrap">
+            @if (!isProtected(user)) {
+              @if (canUpdate()) {
+                <button
+                  matIconButton
+                  type="button"
+                  [matTooltip]="user.isActive ? 'Bloquear' : 'Desbloquear'"
+                  [attr.aria-label]="(user.isActive ? 'Bloquear ' : 'Desbloquear ') + user.name"
+                  (click)="toggleBlock(user)"
+                >
+                  <mat-icon>{{ user.isActive ? 'block' : 'lock_open' }}</mat-icon>
+                </button>
+              }
+              @if (canDelete()) {
+                <button
+                  matIconButton
+                  type="button"
+                  matTooltip="Excluir"
+                  [attr.aria-label]="'Excluir ' + user.name"
+                  (click)="remove(user)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              }
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell empty" [attr.colspan]="columns.length">
+            @if (!list.loading()) {
+              Nenhum usuário encontrado.
+            }
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <mat-paginator
+      [length]="list.total()"
+      [pageIndex]="list.query().page - 1"
+      [pageSize]="list.query().pageSize"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      (page)="list.page($event)"
+    />
+  }
+</section>

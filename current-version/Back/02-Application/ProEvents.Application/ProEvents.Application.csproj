@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\03-Domain\ProEvents.Domain\ProEvents.Domain.csproj" />
+    <ProjectReference Include="..\..\04-Data\ProEvents.Infraestrucure\ProEvents.Infraestrucure.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,92 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.toolbar {
+  gap: 8px;
+  background: var(--night);
+  color: var(--mat-sys-on-surface);
+}
+
+.toolbar button {
+  color: inherit;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.container {
+  flex: 1;
+}
+
+mat-sidenav {
+  width: 272px;
+  border-radius: 0;
+  background: var(--night);
+}
+
+mat-nav-list {
+  padding-inline: 8px;
+}
+
+.modules {
+  display: block;
+  padding: 16px 16px 8px;
+}
+
+.modules mat-icon[matPrefix] {
+  margin: 0 8px 0 12px;
+}
+
+/* Mais específico que o padding do Material, que anularia o recuo. */
+mat-nav-list a.child {
+  padding-left: 32px;
+}
+
+.entry {
+  position: relative;
+}
+
+.expandable a {
+  padding-right: 48px;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+}
+
+/* Um nome de ícone desconhecido não pode desalinhar o menu. */
+mat-icon {
+  overflow: hidden;
+}
+
+.menu-error {
+  padding: 16px;
+  color: var(--mat-sys-error);
+}
+
+mat-sidenav-content {
+  background: var(--mist);
+}
+
+main {
+  max-width: 1200px;
+  padding: 28px 32px;
+}
+
+@media (max-width: 599px) {
+  main {
+    padding: 16px 12px;
+  }
+}

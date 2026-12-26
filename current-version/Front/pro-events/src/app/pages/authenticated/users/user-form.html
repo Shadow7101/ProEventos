@@ -1,0 +1,93 @@
+<header class="page-header">
+  <h1>{{ id ? 'Usuário' : 'Novo usuário' }}</h1>
+</header>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando" />
+}
+
+@if (!id || user()) {
+  <form class="panel form-panel" [formGroup]="form" (ngSubmit)="save()">
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <mat-form-field appearance="outline">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="firstName" maxlength="80" />
+        <mat-error>Informe o nome.</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Sobrenome</mat-label>
+        <input matInput formControlName="lastName" maxlength="80" />
+        <mat-error>Informe o sobrenome.</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <input matInput formControlName="email" type="email" maxlength="120" autocomplete="off" />
+        <mat-error>Informe um e-mail válido.</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Cargo</mat-label>
+        <input matInput formControlName="position" maxlength="80" />
+        <mat-error>Informe o cargo.</mat-error>
+      </mat-form-field>
+
+      @if (!isSelf) {
+        <mat-form-field appearance="outline" class="sm:col-span-2" subscriptSizing="dynamic">
+          <mat-label>{{ id ? 'Nova senha (opcional)' : 'Senha (opcional)' }}</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="new-password" />
+          <mat-hint>
+            {{
+              id ? 'Em branco, a senha não muda.' : 'Em branco, a pessoa usa "Esqueci minha senha".'
+            }}
+          </mat-hint>
+          <mat-error>{{ passwordRule }}</mat-error>
+        </mat-form-field>
+      }
+    </div>
+
+    <div class="mt-4 grid gap-x-4 sm:grid-cols-3">
+      @for (kind of links(); track kind.key) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ kind.label }}</mat-label>
+          <mat-select multiple [formControlName]="kind.key">
+            @for (option of kind.options; track option.id) {
+              <mat-option
+                [value]="option.id"
+                [disabled]="kind.linked.has(option.id) ? !kind.canRemove : !kind.canAdd"
+              >
+                {{ option.name }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+    </div>
+
+    @if (noRole() && !form.controls.isAdmin.value) {
+      <p class="mb-4">Sem perfil, o usuário não vê nenhum item no menu.</p>
+    }
+
+    <div class="mb-4 flex flex-col">
+      @if (!isSelf) {
+        <mat-checkbox formControlName="mustChangePassword">
+          Exigir troca de senha no próximo acesso
+        </mat-checkbox>
+      }
+      <mat-checkbox formControlName="isAdmin">Administrador (acesso total)</mat-checkbox>
+    </div>
+
+    @if (error()) {
+      <p class="error mb-4" role="alert">{{ error() }}</p>
+    }
+
+    <div class="flex gap-2">
+      @if (canSave()) {
+        <button matButton="filled" type="submit" [disabled]="saving()">Salvar</button>
+      }
+      <a matButton routerLink="/users">Voltar</a>
+    </div>
+  </form>
+} @else if (error()) {
+  <p class="error mb-4" role="alert">{{ error() }}</p>
+  <button matButton="outlined" type="button" (click)="load()">Tentar novamente</button>
+  <a matButton routerLink="/users">Voltar</a>
+}
